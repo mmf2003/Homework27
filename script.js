@@ -97,11 +97,11 @@ track.addEventListener("touchend", (event) => {
 
 //keyboard touches
 document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") {
+    if (event.key === "ArrowRight" || event.key === "d" || event.key === "D") {
         nextSlide();
     }
 
-    if (event.key === "ArrowLeft") {
+    if (event.key === "ArrowLeft" || event.key === "a" || event.key === "A") {
         prevtSlide();
     }
 });
