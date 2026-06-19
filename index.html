@@ -3,9 +3,130 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
+        <title>Slider</title>
+        <style>
+            * * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html,
+            body,
+            #app {
+                width: 100%;
+                height: 100%;
+            }
+            img {
+                display: block;
+            }
+
+            #app {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #slider-container {
+                width: 1200px;
+                height: 360px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                flex-wrap: wrap;
+            }
+
+            .nav {
+                font-size: 60px;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .dot:hover,
+            .nav:hover {
+                transform: scale(1.25);
+                transition: transform 0.2s;
+            }
+
+            #slider {
+                width: 960px;
+                overflow: hidden;
+            }
+
+            #slider-track {
+                display: flex;
+                flex-direction: row;
+                transition: transform 0.2s;
+            }
+
+            .slide {
+                width: 960px;
+                height: 360px;
+                overflow: hidden;
+                flex-shrink: 0; /* я добавил */
+                background-color: bisque;
+            }
+
+            .slide2 {
+                background-color: aqua;
+            }
+
+            .slide3 {
+                background-color: rgb(157, 153, 132);
+            }
+            .slide4 {
+                background-color: slategray;
+            }
+
+            #dots {
+                width: 100%;
+                margin-top: 20px;
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .dot {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background-color: rgb(181, 181, 243);
+                cursor: pointer;
+                opacity: 0.5;
+            }
+
+            .dot.active {
+                opacity: 1;
+                transition: opacity 0.2s;
+            }
+        </style>
     </head>
     <body>
+        <div id="app">
+            <div id="slider-container">
+                <div class="nav" id="prev">⬅️</div>
+                <div id="slider">
+                    <div id="slider-track">
+                        <div class="slide slide1">
+                            <img src="./images/1.jpg" alt="1" />
+                        </div>
+                        <div class="slide slide2">
+                            <img src="./images/1.jpg" alt="1" />
+                        </div>
+                        <div class="slide slide3">
+                            <img src="./images/1.jpg" alt="1" />
+                        </div>
+                        <div class="slide slide4">
+                            <img src="./images/1.jpg" alt="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="nav" id="next">➡️</div>
+                <div id="dots"></div>
+            </div>
+        </div>
+
         <script src="./script.js"></script>
     </body>
 </html>
