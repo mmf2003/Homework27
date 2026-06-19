@@ -4,7 +4,7 @@ const prevButton = document.getElementById("prev");
 const nextButton = document.getElementById("next");
 const dotsContainer = document.getElementById("dots");
 
-const sliderRotationInterval = 40000;
+const sliderRotationInterval = 4000;
 const sliderWidth = 960;
 
 let currenrSlideIndex = 0;
@@ -95,7 +95,18 @@ track.addEventListener("touchend", (event) => {
     }
 });
 
+//keyboard touches
+document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+        nextSlide();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevtSlide();
+    }
+});
+
 //Initialization
-/* startRotation(); */
+startRotation();
 initDots();
 updateDots(currenrSlideIndex);
